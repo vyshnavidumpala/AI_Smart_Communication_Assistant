@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Deaf Assistant</title>
+
+    <!-- Link CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<h1>🤖✨ AI SMART COMMUNICATION ASSISTANT ✨🤖</h1>
+
+<div class="container">
+
+<!-- TEXT TO SPEECH -->
+<div class="box">
+    <div class="title">🔊 Text → Speech</div>
+    <input type="text" id="text" placeholder="Type something...">
+    <button onclick="speak()">🎤 Speak</button>
+</div>
+
+<!-- SPEECH TO TEXT -->
+<div class="box">
+    <div class="title">🎤 Speech → Text</div>
+
+    <button onclick="listen()">🎧 Start Listening</button>
+
+    <div id="micAnimation" style="display:none;">
+        🎙️ Listening
+        <span class="dot">●</span>
+        <span class="dot">●</span>
+        <span class="dot">●</span>
+    </div>
+
+    <p id="result"></p>
+</div>
+
+<!-- TRANSLATION -->
+<div class="box">
+    <div class="title">🌍 Translation</div>
+
+    <input type="text" id="inputText" placeholder="Enter text...">
+
+    <select id="lang">
+        <option value="te">Telugu 🇮🇳</option>
+        <option value="hi">Hindi 🇮🇳</option>
+        <option value="ta">Tamil 🇮🇳</option>
+        <option value="ml">Malayalam 🇮🇳</option>
+        <option value="en">English 🇬🇧</option>
+    </select>
+
+    <button onclick="translateText()">🌐 Translate</button>
+
+    <p id="translated"></p>
+
+    <button onclick="aiMode()">🤖 AI Smart Mode</button>
+
+    <p id="aiResult"></p>
+</div>
+
+</div>
+
+<script>
+
+// 🔊 Speak
+function speak(){
+    fetch('/speak', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({
+            text: document.getElementById("text").value
+        })
+    });
+}
+
+// 🎤 Listen
+function listen(){
+
+    document.getElementById("micAnimation").style.display = "block";
+
+    fetch('/speech-to-text')
+    .then(res => res.json())
+    .then(data => {
+
+        document.getElementById("micAnimation").style.display = "none";
+
+        document.getElementById("result").innerText =
+            "🧏 You said: " + data.text;
+    });
+}
+
+// 🌍 Translate
+function translateText(){
+
+    document.getElementById("translated").innerText = "⏳ Translating...";
+
+    fetch('/translate', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({
+            text: document.getElementById("inputText").value,
+            lang: document.getElementById("lang").value
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("translated").innerText =
+            "🌍 " + data.translated_text;
+    });
+}
+
+// 🤖 AI MODE
+function aiMode(){
+
+    document.getElementById("aiResult").innerText = "🎧 Listening...";
+
+    fetch('/speech-to-text')
+    .then(res => res.json())
+    .then(data => {
+
+        let spoken = data.text;
+
+        document.getElementById("aiResult").innerText =
+            "🧏 You said: " + spoken;
+
+        return fetch('/translate', {
+            method:'POST',
+            headers:{'Content-Type':'application/json'},
+            body: JSON.stringify({
+                text: spoken,
+                lang: document.getElementById("lang").value
+            })
+        });
+    })
+    .then(res => res.json())
+    .then(data => {
+
+        document.getElementById("aiResult").innerText =
+            "🌍 " + data.translated_text;
+
+        fetch('/speak', {
+            method:'POST',
+            headers:{'Content-Type':'application/json'},
+            body: JSON.stringify({
+                text: data.translated_text
+            })
+        });
+    });
+}
+
+</script>
+
+</body>
+</html>

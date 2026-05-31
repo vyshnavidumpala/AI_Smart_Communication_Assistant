@@ -1,0 +1,83 @@
+body{
+    font-family: Arial;
+    margin:0;
+    padding:0;
+    background: linear-gradient(135deg,#6a11cb,#2575fc);
+    color:white;
+}
+
+h1{
+    text-align:center;
+    padding:20px;
+    font-size:30px;
+}
+
+.container{
+    width:80%;
+    margin:auto;
+}
+
+.box{
+    background:white;
+    color:black;
+    padding:20px;
+    margin:20px 0;
+    border-radius:15px;
+    box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+input, select{
+    width:90%;
+    padding:10px;
+    margin:10px 0;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+button{
+    padding:10px 15px;
+    margin:5px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+    background:#2575fc;
+    color:white;
+}
+
+button:hover{
+    background:#6a11cb;
+}
+
+.title{
+    font-size:20px;
+    font-weight:bold;
+}
+
+/* OUTPUT TEXT */
+#translated, #result, #aiResult{
+    margin-top:10px;
+    font-weight:bold;
+    color:green;
+}
+
+/* 🎤 ANIMATION */
+.dot{
+    animation: blink 1s infinite;
+    font-size:22px;
+    color:red;
+}
+
+.dot:nth-child(2){
+    animation-delay:0.2s;
+}
+
+.dot:nth-child(3){
+    animation-delay:0.4s;
+}
+
+@keyframes blink{
+    0%{opacity:0.2;}
+    50%{opacity:1;}
+    100%{opacity:0.2;}
+}
